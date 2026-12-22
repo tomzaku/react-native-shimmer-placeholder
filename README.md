@@ -8,7 +8,7 @@
   <a href="https://packagephobia.now.sh/badge?p=react-native-shimmer-placeholder@1.0.29"><img src="https://packagephobia.now.sh/badge?p=react-native-shimmer-placeholder@1.0.29"></a>
 </p>
 <h5 align="center">
-Placeholder for both IOS and Android
+Placeholder for both IOS and Android, with no native dependencies
 </h5>
 
 <p align="center">
@@ -29,17 +29,15 @@ or
 
 `yarn add react-native-shimmer-placeholder`
 
+> Requires **React Native 0.76+ with the New Architecture**. There are no native dependencies: the shimmer uses React Native's built-in CSS `linear-gradient` background, so neither `react-native-linear-gradient` nor `expo-linear-gradient` is needed.
+
 
 ### Usage
 
 #### Simple
 
-For `expo`
 ``` jsx
-import { createShimmerPlaceholder } from 'react-native-shimmer-placeholder'
-import { LinearGradient } from 'expo-linear-gradient';
-
-const ShimmerPlaceholder = createShimmerPlaceholder(LinearGradient)
+import ShimmerPlaceHolder from 'react-native-shimmer-placeholder'
 
 <ShimmerPlaceHolder />
 <ShimmerPlaceHolder visible={isFetched}>
@@ -49,42 +47,15 @@ const ShimmerPlaceholder = createShimmerPlaceholder(LinearGradient)
 </ShimmerPlaceHolder>
 ```
 
-or 
+#### Migrating from 2.x
 
-``` jsx
-import ShimmerPlaceHolder from 'react-native-shimmer-placeholder'
-import { LinearGradient } from 'expo-linear-gradient';
+Remove the `LinearGradient` prop and the gradient package import. `createShimmerPlaceholder(LinearGradient)` still works but is deprecated; its argument is ignored.
 
-
-<ShimmerPlaceHolder LinearGradient={Linear} />
-<ShimmerPlaceHolder visible={isFetched} LinearGradient={Linear}>
-  <Text>
-    Wow, awesome here.
-  </Text>
-</ShimmerPlaceHolder>
-```
-
-For `react-native-linear-gradient`
-``` jsx
-import LinearGradient from 'react-native-linear-gradient';
-import { createShimmerPlaceholder } from 'react-native-shimmer-placeholder'
-
-const ShimmerPlaceHolder = createShimmerPlaceholder(LinearGradient)
-
-...
-
-<ShimmerPlaceHolder />
-```
-or
-```jsx
-import LinearGradient from 'react-native-linear-gradient';
-import ShimmerPlaceHolder from 'react-native-shimmer-placeholder'
-
-...
-
-<ShimmerPlaceHolder
-  LinearGradient={LinearGradient}
-/>
+```diff
+- import LinearGradient from 'react-native-linear-gradient';
+- import { createShimmerPlaceholder } from 'react-native-shimmer-placeholder'
+- const ShimmerPlaceHolder = createShimmerPlaceholder(LinearGradient)
++ import ShimmerPlaceHolder from 'react-native-shimmer-placeholder'
 ```
 
 #### Connect more components
@@ -94,10 +65,8 @@ import ShimmerPlaceHolder from 'react-native-shimmer-placeholder'
 </p>
 
 ```jsx
-import { createShimmerPlaceholder } from 'react-native-shimmer-placeholder'
-import LinearGradient from 'react-native-linear-gradient';
+import ShimmerPlaceholder from 'react-native-shimmer-placeholder'
 
-const ShimmerPlaceholder = createShimmerPlaceholder(LinearGradient)
 const FacebookContent = () => {
 
   // Handle animation
@@ -150,11 +119,20 @@ const FacebookContent = () => {
 
 More Detail see [this](https://github.com/tomzaku/react-native-shimmer-placeholder/blob/master/example/App.js)
 
+#### Run the example
+
+The example is an Expo app that uses the library source in `lib/` directly:
+
+```bash
+cd example
+yarn install
+npx expo run:ios   # or: npx expo run:android
+```
+
 ### Props
 
 | Prop                         | Description                                                                                            | Type      | Default                                           |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------ | --------- | ------------------------------------------------- |
-| **`LinearGradient`**         | Linear Gradient components ('react-native-linear-gradient' or 'expo-linear-gradient')                  | Component | undefined                                         |
 | **`visible`**                | Visible child components                                                                               | boolean   | false                                             |
 | **`style`**                  | Container Style                                                                                        | Style     | `{backgroundColor: '#ebebeb',overflow: 'hidden'}` |
 | **`shimmerStyle`**           | Shimmer Style only                                                                                     | Style     | {}                                                |
@@ -176,29 +154,6 @@ More Detail see [this](https://github.com/tomzaku/react-native-shimmer-placehold
 | Method            | Description                 | Type     |
 | ----------------- | --------------------------- | -------- |
 | **`getAnimated`** | get Animated of Placeholder | Animated |
-
-### Helpers
-
-`createShimmerPlaceholder`
-
-```
-/**
- * To create ShimmerPlaceholder by Linear Gradient. Only useful when you use 3rd party,
- * For example: react-native-linear-gradient
- * @param {Linear Gradient Component} LinearGradient - 'expo-linear-gradient' by default
- *
- * @example
- *
- * import LinearGradient from 'react-native-linear-gradient';
- * import { createShimmerPlaceholder } from 'react-native-shimmer-placeholder'
- *
- * const ShimmerPlaceHolder = createShimmerPlaceholder(LinearGradient)
- *
- * ...
- *
- * <ShimmerPlaceHolder />
- */
- ```
 
 ### Contribute
 
