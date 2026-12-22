@@ -1,31 +1,45 @@
 {
-  "name": "react-native-shimmer-placeholder",
-  "version": "2.0.8",
-  "author": "Zaku",
+  "name": "@mahesh-antroliya/react-native-shimmer-placeholder",
+  "version": "3.0.0",
+  "description": "Shimmer loading placeholder for React Native with no native dependencies (uses React Native's built-in CSS gradient, New Architecture, RN 0.76+).",
+  "author": "Mahesh Antroliya",
   "bugs": {
-    "url": "https://github.com/tomzaku/react-native-shimmer-placeholder/issues"
+    "url": "https://github.com/mahesh-antroliya/react-native-shimmer-placeholder/issues"
   },
   "directories": {
     "example": "example"
   },
-  "homepage": "https://github.com/tomzaku/react-native-shimmer-placeholder#readme",
+  "homepage": "https://github.com/mahesh-antroliya/react-native-shimmer-placeholder#readme",
   "keywords": [
     "loading",
+    "new-architecture",
     "placeholder",
     "react-native",
-    "shimmer"
+    "shimmer",
+    "skeleton"
   ],
   "license": "MIT",
   "main": "./lib/ShimmerPlaceholder.js",
   "peerDependencies": {
     "prop-types": ">=15.6.0",
-    "react-native-linear-gradient": ">=2.4.0"
+    "react-native": ">=0.76.0"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tomzaku/react-native-shimmer-placeholder.git"
+    "url": "git+https://github.com/mahesh-antroliya/react-native-shimmer-placeholder.git"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" "
+  },
+  "contributors": [
+    "Zaku (original author, https://github.com/tomzaku)"
+  ],
+  "types": "./index.d.ts",
+  "files": [
+    "lib",
+    "index.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
