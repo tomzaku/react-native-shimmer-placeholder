@@ -1,6 +1,6 @@
 {
   "name": "react-native-shimmer-placeholder",
-  "version": "2.0.8",
+  "version": "3.0.0",
   "author": "Zaku",
   "bugs": {
     "url": "https://github.com/tomzaku/react-native-shimmer-placeholder/issues"
@@ -11,15 +11,17 @@
   "homepage": "https://github.com/tomzaku/react-native-shimmer-placeholder#readme",
   "keywords": [
     "loading",
+    "new-architecture",
     "placeholder",
     "react-native",
-    "shimmer"
+    "shimmer",
+    "skeleton"
   ],
   "license": "MIT",
   "main": "./lib/ShimmerPlaceholder.js",
   "peerDependencies": {
     "prop-types": ">=15.6.0",
-    "react-native-linear-gradient": ">=2.4.0"
+    "react-native": ">=0.76.0"
   },
   "repository": {
     "type": "git",
@@ -27,5 +29,6 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" "
-  }
+  },
+  "types": "./index.d.ts"
 }

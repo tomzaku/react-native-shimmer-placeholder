@@ -1,9 +1,7 @@
-/* @flow */
-
 import React, { PureComponent, Component } from 'react';
 import { View, Text, StyleSheet, Animated, Image, ScrollView, FlatList } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import ShimmerPlaceholder from './src/ShimmerPlaceholder'
+// Uses the library source in ../lib (see metro.config.js)
+import ShimmerPlaceholder from 'react-native-shimmer-placeholder'
 
 const FacebookContent = ({ isReversed, shimmerColors, hasData, hasBorder, randomWidth }) => {
   // Handle visible
